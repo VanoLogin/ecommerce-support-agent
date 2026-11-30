@@ -1,0 +1,66 @@
+{
+  "id": "cancel-not-eligible",
+  "title": "A shipped order cannot be cancelled",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-cancel-not-eligible",
+        "message": "Please cancel my order ORD-1001"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "reason": "status_not_eligible",
+        "intent": [
+          "cancel"
+        ],
+        "noTools": true
+      },
+      "response": {
+        "threadId": "eval-cancel-not-eligible",
+        "traceId": "9ba4b858-a00f-4421-b374-fa89fe098403",
+        "outcome": "rejected",
+        "reason": "status_not_eligible",
+        "intent": "cancel",
+        "language": "en",
+        "summary": "Order ORD-1001 can no longer be cancelled because its status is \"shipped\". Only orders that are still being processed can be cancelled. Once it is delivered you can request a return.",
+        "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=rejected(status_not_eligible)",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 908,
+          "outputTokens": 36
+        },
+        "durationMs": 1018
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:23.180Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "9ba4b858-a00f-4421-b374-fa89fe098403",
+      "threadId": "eval-cancel-not-eligible",
+      "customerId": "ivan",
+      "outcome": "rejected",
+      "reason": "status_not_eligible",
+      "intent": "cancel",
+      "language": "en",
+      "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=rejected(status_not_eligible)",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 908,
+        "outputTokens": 36
+      },
+      "durationMs": 1018
+    }
+  ]
+}

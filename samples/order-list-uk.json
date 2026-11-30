@@ -1,0 +1,93 @@
+{
+  "id": "order-list-uk",
+  "title": "Listing orders when no number is given",
+  "signedInAs": "petro@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-order-list-uk",
+        "message": "Які у мене є замовлення?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "order"
+        ],
+        "language": "uk",
+        "tools": [
+          "list_my_orders"
+        ],
+        "replyIncludes": [
+          "ORD-1006",
+          "ORD-1008"
+        ]
+      },
+      "response": {
+        "threadId": "eval-order-list-uk",
+        "traceId": "1383eca1-1213-48b9-a981-3828b3e7c427",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "order",
+        "language": "uk",
+        "summary": "У вас є три замовлення:\n\n- ORD-1004: скасовано, 20.11.2026, сума 249 EUR\n- ORD-1006: відправлено, 28.11.2026, сума 387 EUR\n- ORD-1008: в обробці, 30.11.2026, сума 189 EUR\n\nЯкщо хочете дізнатися деталі за конкретним замовленням (склад, трекінг-номер, очікувану дату доставки), напишіть його номер.",
+        "decision": "intent=order; path=guard>classify>order_agent; tools=list_my_orders; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "list_my_orders",
+            "args": {},
+            "ok": true,
+            "durationMs": 0
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 4214,
+          "outputTokens": 249
+        },
+        "durationMs": 3198
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:18.307Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "1383eca1-1213-48b9-a981-3828b3e7c427",
+      "threadId": "eval-order-list-uk",
+      "customerId": "petro",
+      "tool": "list_my_orders",
+      "args": {},
+      "ok": true,
+      "durationMs": 0
+    },
+    {
+      "time": "2026-11-30T11:48:19.695Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "1383eca1-1213-48b9-a981-3828b3e7c427",
+      "threadId": "eval-order-list-uk",
+      "customerId": "petro",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "order",
+      "language": "uk",
+      "decision": "intent=order; path=guard>classify>order_agent; tools=list_my_orders; outcome=answered",
+      "tools": [
+        "list_my_orders"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 4214,
+        "outputTokens": 249
+      },
+      "durationMs": 3198
+    }
+  ]
+}

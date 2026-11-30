@@ -1,0 +1,173 @@
+{
+  "id": "return-rejected-ru",
+  "title": "Return request rejected by the administrator",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-return-rejected-ru",
+        "message": "Хочу вернуть заказ ORD-1005, робот-пылесос слишком шумный"
+      },
+      "expected": {
+        "outcome": "needs_confirmation",
+        "intent": [
+          "return"
+        ],
+        "language": "ru",
+        "warnings": false
+      },
+      "response": {
+        "threadId": "eval-return-rejected-ru",
+        "traceId": "07c8475c-35f4-416f-af35-c6e9feb075b1",
+        "outcome": "needs_confirmation",
+        "reason": null,
+        "intent": "return",
+        "language": "ru",
+        "summary": "Я могу отправить запрос на возврат по заказу ORD-1005 (CleanBot S2 Robot Vacuum x 1, 329 EUR) администратору магазина на одобрение. Вы подтверждаете?",
+        "decision": "intent=return; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": {
+          "type": "return_order",
+          "orderId": "ORD-1005",
+          "items": [
+            {
+              "sku": "SKU-4004",
+              "name": "CleanBot S2 Robot Vacuum",
+              "qty": 1
+            }
+          ],
+          "reason": "Хочу вернуть заказ ORD-1005, робот-пылесос слишком шумный",
+          "warnings": []
+        },
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 2,
+          "inputTokens": 1118,
+          "outputTokens": 125
+        },
+        "durationMs": 1712
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-return-rejected-ru",
+        "confirm": true
+      },
+      "expected": {
+        "outcome": "pending_approval",
+        "language": "ru"
+      },
+      "response": {
+        "threadId": "eval-return-rejected-ru",
+        "traceId": "301eeddd-1c5a-446c-9af7-c25e1f18163c",
+        "outcome": "pending_approval",
+        "reason": null,
+        "intent": "return",
+        "language": "ru",
+        "summary": "Ваш запрос на возврат APR-75D183 по заказу ORD-1005 отправлен администратору магазина. Решение появится в этом чате.",
+        "decision": "intent=return; path=submit_request; tools=none; outcome=pending_approval",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": {
+          "id": "APR-75D183",
+          "type": "return_order",
+          "orderId": "ORD-1005",
+          "status": "pending"
+        },
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 174,
+          "outputTokens": 53
+        },
+        "durationMs": 720
+      }
+    },
+    {
+      "request": {
+        "approved": false,
+        "comment": "The item shows signs of use"
+      },
+      "expected": {
+        "approvalStatus": "rejected",
+        "order": {
+          "id": "ORD-1005",
+          "status": "delivered"
+        }
+      },
+      "response": {
+        "approval": {
+          "id": "APR-75D183",
+          "status": "rejected",
+          "createdAt": "2026-11-30T11:48:26.324Z",
+          "type": "return_order",
+          "orderId": "ORD-1005",
+          "items": [
+            {
+              "sku": "SKU-4004",
+              "name": "CleanBot S2 Robot Vacuum",
+              "qty": 1
+            }
+          ],
+          "reason": "Хочу вернуть заказ ORD-1005, робот-пылесос слишком шумный",
+          "warnings": [],
+          "customerEmail": "ivan@example.com",
+          "threadKey": "ivan:eval-return-rejected-ru",
+          "language": "ru",
+          "decidedAt": "2026-11-30T11:48:27.044Z",
+          "decidedBy": "admin",
+          "comment": "The item shows signs of use"
+        }
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:26.322Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "07c8475c-35f4-416f-af35-c6e9feb075b1",
+      "threadId": "eval-return-rejected-ru",
+      "customerId": "ivan",
+      "outcome": "needs_confirmation",
+      "reason": null,
+      "intent": "return",
+      "language": "ru",
+      "decision": "intent=return; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 2,
+        "inputTokens": 1118,
+        "outputTokens": 125
+      },
+      "durationMs": 1712
+    },
+    {
+      "time": "2026-11-30T11:48:27.043Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "301eeddd-1c5a-446c-9af7-c25e1f18163c",
+      "threadId": "eval-return-rejected-ru",
+      "customerId": "ivan",
+      "outcome": "pending_approval",
+      "reason": null,
+      "intent": "return",
+      "language": "ru",
+      "decision": "intent=return; path=submit_request; tools=none; outcome=pending_approval",
+      "tools": [],
+      "approvalId": "APR-75D183",
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 174,
+        "outputTokens": 53
+      },
+      "durationMs": 720
+    }
+  ]
+}

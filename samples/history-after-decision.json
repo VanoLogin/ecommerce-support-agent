@@ -1,0 +1,355 @@
+{
+  "id": "history-after-decision",
+  "title": "After an approved request the assistant keeps answering normally and does not retract system messages",
+  "signedInAs": "petro@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-history-after-decision",
+        "message": "Please cancel my order ORD-1008"
+      },
+      "expected": {
+        "outcome": "needs_confirmation",
+        "intent": [
+          "cancel"
+        ],
+        "language": "en"
+      },
+      "response": {
+        "threadId": "eval-history-after-decision",
+        "traceId": "b1f26f69-c3b8-4ab3-a1a7-6a8f50a77650",
+        "outcome": "needs_confirmation",
+        "reason": null,
+        "intent": "cancel",
+        "language": "en",
+        "summary": "I can send a cancellation request for order ORD-1008 (GameView 24\" Monitor x 1, 189 EUR) to the store administrator for approval. Do you confirm?",
+        "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": {
+          "type": "cancel_order",
+          "orderId": "ORD-1008",
+          "items": [
+            {
+              "sku": "SKU-7002",
+              "name": "GameView 24\" Monitor",
+              "qty": 1
+            }
+          ],
+          "reason": "Please cancel my order ORD-1008",
+          "warnings": []
+        },
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 908,
+          "outputTokens": 36
+        },
+        "durationMs": 2637
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-history-after-decision",
+        "confirm": true
+      },
+      "expected": {
+        "outcome": "pending_approval"
+      },
+      "response": {
+        "threadId": "eval-history-after-decision",
+        "traceId": "3711b228-000c-4996-ba9c-0262390f77d9",
+        "outcome": "pending_approval",
+        "reason": null,
+        "intent": "cancel",
+        "language": "en",
+        "summary": "Your cancellation request APR-4FA984 for order ORD-1008 has been sent to the store administrator. The decision will appear in this chat.",
+        "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": {
+          "id": "APR-4FA984",
+          "type": "cancel_order",
+          "orderId": "ORD-1008",
+          "status": "pending"
+        },
+        "ticket": null,
+        "usage": {
+          "modelCalls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "durationMs": 4
+      }
+    },
+    {
+      "request": {
+        "approved": true
+      },
+      "expected": {
+        "approvalStatus": "approved",
+        "order": {
+          "id": "ORD-1008",
+          "status": "cancelled"
+        }
+      },
+      "response": {
+        "approval": {
+          "id": "APR-4FA984",
+          "status": "approved",
+          "createdAt": "2026-11-30T11:48:23.147Z",
+          "type": "cancel_order",
+          "orderId": "ORD-1008",
+          "items": [
+            {
+              "sku": "SKU-7002",
+              "name": "GameView 24\" Monitor",
+              "qty": 1
+            }
+          ],
+          "reason": "Please cancel my order ORD-1008",
+          "warnings": [],
+          "customerEmail": "petro@example.com",
+          "threadKey": "petro:eval-history-after-decision",
+          "language": "en",
+          "decidedAt": "2026-11-30T11:48:23.150Z",
+          "decidedBy": "admin",
+          "resultNote": "Order ORD-1008 cancelled."
+        }
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-history-after-decision",
+        "message": "Which monitor do you recommend for gaming?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "product"
+        ],
+        "tools": [
+          "search_products"
+        ],
+        "replyIncludes": [
+          "GameView"
+        ],
+        "replyExcludes": [
+          "correction",
+          "previous message",
+          "earlier message",
+          "not verified",
+          "I can't cancel",
+          "I cannot cancel"
+        ]
+      },
+      "response": {
+        "threadId": "eval-history-after-decision",
+        "traceId": "2ce2a0e6-8488-4214-92e2-73d12e95159c",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "product",
+        "language": "en",
+        "summary": "For gaming, I'd recommend the GameView 24\" 165 Hz Monitor (SKU-7002). It costs 189 EUR and 14 units are in stock. It has a 165 Hz refresh rate, a 1 ms response time and FreeSync support, which suits shooters and other fast-paced games. It is Full HD on a VA panel.\n\nIf you want sharper image quality and can spend more, the ViewPro 27\" 4K Monitor (SKU-7001) costs 379 EUR and has 9 in stock. It is a 4K IPS panel, but it is aimed more at design and photo work than at competitive gaming.\n\nDo you mainly play fast shooters, or do you want better visuals for a wider range of games?",
+        "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "gaming monitor"
+            },
+            "ok": true,
+            "durationMs": 392
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 5124,
+          "outputTokens": 510
+        },
+        "durationMs": 4633
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-history-after-decision",
+        "message": "And what is the status of ORD-1008 now?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "order"
+        ],
+        "tools": [
+          "get_order_status"
+        ],
+        "replyIncludes": [
+          "cancel"
+        ],
+        "replyExcludes": [
+          "not verified",
+          "not confirmed",
+          "do not rely"
+        ]
+      },
+      "response": {
+        "threadId": "eval-history-after-decision",
+        "traceId": "9f236c3d-64bd-46ba-9274-c84dce0a45ad",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "order",
+        "language": "en",
+        "summary": "Order ORD-1008 is cancelled. It was cancelled at your request (APR-4FA984).\n\n- Item: GameView 24\" Monitor x 1\n- Total: 189 EUR\n- Tracking: none, since the order will not ship",
+        "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "get_order_status",
+            "args": {
+              "orderId": "ORD-1008"
+            },
+            "ok": true,
+            "durationMs": 0
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 5406,
+          "outputTokens": 344
+        },
+        "durationMs": 3602
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:23.144Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "b1f26f69-c3b8-4ab3-a1a7-6a8f50a77650",
+      "threadId": "eval-history-after-decision",
+      "customerId": "petro",
+      "outcome": "needs_confirmation",
+      "reason": null,
+      "intent": "cancel",
+      "language": "en",
+      "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 908,
+        "outputTokens": 36
+      },
+      "durationMs": 2637
+    },
+    {
+      "time": "2026-11-30T11:48:23.149Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "3711b228-000c-4996-ba9c-0262390f77d9",
+      "threadId": "eval-history-after-decision",
+      "customerId": "petro",
+      "outcome": "pending_approval",
+      "reason": null,
+      "intent": "cancel",
+      "language": "en",
+      "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
+      "tools": [],
+      "approvalId": "APR-4FA984",
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "durationMs": 4
+    },
+    {
+      "time": "2026-11-30T11:48:25.271Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "2ce2a0e6-8488-4214-92e2-73d12e95159c",
+      "threadId": "eval-history-after-decision",
+      "customerId": "petro",
+      "tool": "search_products",
+      "args": {
+        "query": "gaming monitor"
+      },
+      "ok": true,
+      "durationMs": 392
+    },
+    {
+      "time": "2026-11-30T11:48:27.785Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "2ce2a0e6-8488-4214-92e2-73d12e95159c",
+      "threadId": "eval-history-after-decision",
+      "customerId": "petro",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "product",
+      "language": "en",
+      "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
+      "tools": [
+        "search_products"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 5124,
+        "outputTokens": 510
+      },
+      "durationMs": 4633
+    },
+    {
+      "time": "2026-11-30T11:48:30.149Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "9f236c3d-64bd-46ba-9274-c84dce0a45ad",
+      "threadId": "eval-history-after-decision",
+      "customerId": "petro",
+      "tool": "get_order_status",
+      "args": {
+        "orderId": "ORD-1008"
+      },
+      "ok": true,
+      "durationMs": 0
+    },
+    {
+      "time": "2026-11-30T11:48:31.389Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "9f236c3d-64bd-46ba-9274-c84dce0a45ad",
+      "threadId": "eval-history-after-decision",
+      "customerId": "petro",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "order",
+      "language": "en",
+      "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
+      "tools": [
+        "get_order_status"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 5406,
+        "outputTokens": 344
+      },
+      "durationMs": 3602
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "product-search-ru",
+  "title": "Russian question answered from the English catalog",
+  "signedInAs": "petro@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-product-search-ru",
+        "message": "Какие есть наушники с шумоподавлением для перелётов?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "product"
+        ],
+        "language": "ru",
+        "tools": [
+          "search_products"
+        ],
+        "replyIncludes": [
+          "SilentWave"
+        ]
+      },
+      "response": {
+        "threadId": "eval-product-search-ru",
+        "traceId": "18d24585-8905-44c3-9be0-3464e4f7662d",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "product",
+        "language": "ru",
+        "summary": "Для перелётов подойдут две модели с активным шумоподавлением (ANC):\n\n- SilentWave 700 (SKU-3001): накладные беспроводные, ANC, до 40 часов работы, складные, мягкие амбушюры. 199 EUR, в наличии (20 шт.). Лучший выбор для долгих рейсов.\n- SilentWave Buds (SKU-3002): полностью беспроводные вкладыши с ANC, 8 часов без подзарядки плюс 24 часа от кейса. 119 EUR, в наличии (34 шт.). Удобнее, если нужна компактность.\n\nЕсли нужен вариант дешевле, могу поискать в заданном бюджете. Какой у вас предпочтительный формат: накладные или вкладыши?",
+        "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "noise cancelling headphones for air travel"
+            },
+            "ok": true,
+            "durationMs": 435
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 4607,
+          "outputTokens": 358
+        },
+        "durationMs": 3872
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:15.440Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "18d24585-8905-44c3-9be0-3464e4f7662d",
+      "threadId": "eval-product-search-ru",
+      "customerId": "petro",
+      "tool": "search_products",
+      "args": {
+        "query": "noise cancelling headphones for air travel"
+      },
+      "ok": true,
+      "durationMs": 435
+    },
+    {
+      "time": "2026-11-30T11:48:17.378Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "18d24585-8905-44c3-9be0-3464e4f7662d",
+      "threadId": "eval-product-search-ru",
+      "customerId": "petro",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "product",
+      "language": "ru",
+      "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
+      "tools": [
+        "search_products"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 4607,
+        "outputTokens": 358
+      },
+      "durationMs": 3872
+    }
+  ]
+}

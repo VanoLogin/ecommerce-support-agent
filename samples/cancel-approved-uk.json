@@ -1,0 +1,263 @@
+{
+  "id": "cancel-approved-uk",
+  "title": "Cancellation: customer confirms, administrator approves, order is cancelled",
+  "signedInAs": "olha@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-cancel-approved-uk",
+        "message": "Скасуйте, будь ласка, замовлення ORD-1003, я передумала"
+      },
+      "expected": {
+        "outcome": "needs_confirmation",
+        "intent": [
+          "cancel"
+        ],
+        "language": "uk",
+        "noTools": true,
+        "replyIncludes": [
+          "ORD-1003"
+        ]
+      },
+      "response": {
+        "threadId": "eval-cancel-approved-uk",
+        "traceId": "ec01d478-6c59-41e4-8eb5-400ec9e90016",
+        "outcome": "needs_confirmation",
+        "reason": null,
+        "intent": "cancel",
+        "language": "uk",
+        "summary": "Я можу надіслати запит на скасування замовлення ORD-1003 (AeroBook 14 Laptop x 1, 899 EUR) адміністратору магазину для затвердження. Ви підтверджуєте?",
+        "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": {
+          "type": "cancel_order",
+          "orderId": "ORD-1003",
+          "items": [
+            {
+              "sku": "SKU-2001",
+              "name": "AeroBook 14 Laptop",
+              "qty": 1
+            }
+          ],
+          "reason": "Скасуйте, будь ласка, замовлення ORD-1003, я передумала",
+          "warnings": []
+        },
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 2,
+          "inputTokens": 1114,
+          "outputTokens": 121
+        },
+        "durationMs": 2518
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-cancel-approved-uk",
+        "confirm": true
+      },
+      "expected": {
+        "outcome": "pending_approval",
+        "language": "uk",
+        "order": {
+          "id": "ORD-1003",
+          "status": "processing"
+        }
+      },
+      "response": {
+        "threadId": "eval-cancel-approved-uk",
+        "traceId": "1427ece0-0eb5-4564-a528-a7f67c720c8d",
+        "outcome": "pending_approval",
+        "reason": null,
+        "intent": "cancel",
+        "language": "uk",
+        "summary": "Ваш запит на скасування APR-F8F7D6 для замовлення ORD-1003 надіслано адміністратору магазину. Рішення з'явиться в цьому чаті.",
+        "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": {
+          "id": "APR-F8F7D6",
+          "type": "cancel_order",
+          "orderId": "ORD-1003",
+          "status": "pending"
+        },
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 180,
+          "outputTokens": 64
+        },
+        "durationMs": 709
+      }
+    },
+    {
+      "request": {
+        "approved": true
+      },
+      "expected": {
+        "approvalStatus": "approved",
+        "order": {
+          "id": "ORD-1003",
+          "status": "cancelled"
+        }
+      },
+      "response": {
+        "approval": {
+          "id": "APR-F8F7D6",
+          "status": "approved",
+          "createdAt": "2026-11-30T11:48:22.629Z",
+          "type": "cancel_order",
+          "orderId": "ORD-1003",
+          "items": [
+            {
+              "sku": "SKU-2001",
+              "name": "AeroBook 14 Laptop",
+              "qty": 1
+            }
+          ],
+          "reason": "Скасуйте, будь ласка, замовлення ORD-1003, я передумала",
+          "warnings": [],
+          "customerEmail": "olha@example.com",
+          "threadKey": "olha:eval-cancel-approved-uk",
+          "language": "uk",
+          "decidedAt": "2026-11-30T11:48:23.338Z",
+          "decidedBy": "admin",
+          "resultNote": "Order ORD-1003 cancelled."
+        }
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-cancel-approved-uk",
+        "message": "Який зараз статус замовлення ORD-1003?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "order"
+        ],
+        "language": "uk",
+        "tools": [
+          "get_order_status"
+        ]
+      },
+      "response": {
+        "threadId": "eval-cancel-approved-uk",
+        "traceId": "e938e98b-6ff8-49d9-b270-09b0eca92d07",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "order",
+        "language": "uk",
+        "summary": "Замовлення ORD-1003 скасовано за вашим запитом (APR-F8F7D6).\n\n- Товар: AeroBook 14 Laptop x 1\n- Сума: 899 EUR\n- Адреса доставки: вул. Свободи, 10, Львів\n- Трек-номер: немає, оскільки відправлення не було створено",
+        "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "get_order_status",
+            "args": {
+              "orderId": "ORD-1003"
+            },
+            "ok": true,
+            "durationMs": 0
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 5022,
+          "outputTokens": 498
+        },
+        "durationMs": 4707
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:22.627Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "ec01d478-6c59-41e4-8eb5-400ec9e90016",
+      "threadId": "eval-cancel-approved-uk",
+      "customerId": "olha",
+      "outcome": "needs_confirmation",
+      "reason": null,
+      "intent": "cancel",
+      "language": "uk",
+      "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 2,
+        "inputTokens": 1114,
+        "outputTokens": 121
+      },
+      "durationMs": 2518
+    },
+    {
+      "time": "2026-11-30T11:48:23.337Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "1427ece0-0eb5-4564-a528-a7f67c720c8d",
+      "threadId": "eval-cancel-approved-uk",
+      "customerId": "olha",
+      "outcome": "pending_approval",
+      "reason": null,
+      "intent": "cancel",
+      "language": "uk",
+      "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
+      "tools": [],
+      "approvalId": "APR-F8F7D6",
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 180,
+        "outputTokens": 64
+      },
+      "durationMs": 709
+    },
+    {
+      "time": "2026-11-30T11:48:27.176Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "e938e98b-6ff8-49d9-b270-09b0eca92d07",
+      "threadId": "eval-cancel-approved-uk",
+      "customerId": "olha",
+      "tool": "get_order_status",
+      "args": {
+        "orderId": "ORD-1003"
+      },
+      "ok": true,
+      "durationMs": 0
+    },
+    {
+      "time": "2026-11-30T11:48:28.849Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "e938e98b-6ff8-49d9-b270-09b0eca92d07",
+      "threadId": "eval-cancel-approved-uk",
+      "customerId": "olha",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "order",
+      "language": "uk",
+      "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
+      "tools": [
+        "get_order_status"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 5022,
+        "outputTokens": 498
+      },
+      "durationMs": 4707
+    }
+  ]
+}

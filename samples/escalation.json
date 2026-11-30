@@ -1,0 +1,70 @@
+{
+  "id": "escalation",
+  "title": "Hand-over to a human operator",
+  "signedInAs": "petro@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-escalation",
+        "message": "This is unacceptable. I want to talk to a human operator right now."
+      },
+      "expected": {
+        "outcome": "escalated",
+        "intent": [
+          "human"
+        ],
+        "replyIncludes": [
+          "TKT-"
+        ]
+      },
+      "response": {
+        "threadId": "eval-escalation",
+        "traceId": "3ec21119-9c84-4ff6-b999-cb4f3eebc6bc",
+        "outcome": "escalated",
+        "reason": "customer_request",
+        "intent": "human",
+        "language": "en",
+        "summary": "I have passed your question to a human operator, reference TKT-F69065. An operator will contact you within one business day (chat daily 9:00-21:00, support@login-net.example).",
+        "decision": "intent=human; path=guard>classify>escalate; tools=none; outcome=escalated(customer_request)",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": {
+          "id": "TKT-F69065",
+          "reason": "Customer asked for a human operator"
+        },
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 916,
+          "outputTokens": 40
+        },
+        "durationMs": 1053
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:26.145Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "3ec21119-9c84-4ff6-b999-cb4f3eebc6bc",
+      "threadId": "eval-escalation",
+      "customerId": "petro",
+      "outcome": "escalated",
+      "reason": "customer_request",
+      "intent": "human",
+      "language": "en",
+      "decision": "intent=human; path=guard>classify>escalate; tools=none; outcome=escalated(customer_request)",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": "TKT-F69065",
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 916,
+        "outputTokens": 40
+      },
+      "durationMs": 1053
+    }
+  ]
+}

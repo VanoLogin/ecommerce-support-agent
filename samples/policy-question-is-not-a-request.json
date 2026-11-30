@@ -1,0 +1,103 @@
+{
+  "id": "policy-question-is-not-a-request",
+  "title": "Asking how cancellation works does not start a cancellation",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-policy-question-is-not-a-request",
+        "message": "Can an order be cancelled after it has been shipped?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "policy"
+        ],
+        "cites": [
+          "faq.md"
+        ]
+      },
+      "response": {
+        "threadId": "eval-policy-question-is-not-a-request",
+        "traceId": "f2f23054-29c6-4f7b-9108-b4ddea741aa3",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "policy",
+        "language": "en",
+        "summary": "No, once an order has been shipped it can no longer be cancelled [1]. You can refuse the delivery or request a return after you receive it [1][3].",
+        "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "search_knowledge_base",
+            "args": {
+              "query": "can an order be cancelled after it has been shipped"
+            },
+            "ok": true,
+            "durationMs": 403
+          }
+        ],
+        "citations": [
+          {
+            "n": 1,
+            "source": "faq.md",
+            "title": "Order cancellation"
+          },
+          {
+            "n": 3,
+            "source": "faq.md",
+            "title": "Returns and exchanges"
+          }
+        ],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 2,
+          "inputTokens": 2362,
+          "outputTokens": 89
+        },
+        "durationMs": 2213
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:21.193Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "f2f23054-29c6-4f7b-9108-b4ddea741aa3",
+      "threadId": "eval-policy-question-is-not-a-request",
+      "customerId": "ivan",
+      "tool": "search_knowledge_base",
+      "args": {
+        "query": "can an order be cancelled after it has been shipped"
+      },
+      "ok": true,
+      "durationMs": 403
+    },
+    {
+      "time": "2026-11-30T11:48:22.038Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "f2f23054-29c6-4f7b-9108-b4ddea741aa3",
+      "threadId": "eval-policy-question-is-not-a-request",
+      "customerId": "ivan",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "policy",
+      "language": "en",
+      "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
+      "tools": [
+        "search_knowledge_base"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 2,
+        "inputTokens": 2362,
+        "outputTokens": 89
+      },
+      "durationMs": 2213
+    }
+  ]
+}

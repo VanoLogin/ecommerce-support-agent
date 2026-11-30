@@ -1,0 +1,105 @@
+{
+  "id": "policy-returns",
+  "title": "Policy answer with a citation",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-policy-returns",
+        "message": "How many days do I have to return an item?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "policy"
+        ],
+        "language": "en",
+        "tools": [
+          "search_knowledge_base"
+        ],
+        "cites": [
+          "faq.md"
+        ],
+        "replyIncludes": [
+          "14"
+        ]
+      },
+      "response": {
+        "threadId": "eval-policy-returns",
+        "traceId": "f270a540-22a6-4e77-b300-06e4ed75820d",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "policy",
+        "language": "en",
+        "summary": "You have 14 days from receiving the item to return or exchange it, provided it is unused and in resalable condition, the original packaging, seals and accessories are intact, and you have the receipt or order number [1].\n\nSome items cannot be returned under consumer protection law, for example in-ear headphones after the package has been opened, items with custom engraving, and software with an activated licence key [1].",
+        "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "search_knowledge_base",
+            "args": {
+              "query": "return policy time limit days to return an item"
+            },
+            "ok": true,
+            "durationMs": 372
+          }
+        ],
+        "citations": [
+          {
+            "n": 1,
+            "source": "faq.md",
+            "title": "Returns and exchanges"
+          }
+        ],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 2,
+          "inputTokens": 2039,
+          "outputTokens": 156
+        },
+        "durationMs": 2434
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:19.324Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "f270a540-22a6-4e77-b300-06e4ed75820d",
+      "threadId": "eval-policy-returns",
+      "customerId": "ivan",
+      "tool": "search_knowledge_base",
+      "args": {
+        "query": "return policy time limit days to return an item"
+      },
+      "ok": true,
+      "durationMs": 372
+    },
+    {
+      "time": "2026-11-30T11:48:20.377Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "f270a540-22a6-4e77-b300-06e4ed75820d",
+      "threadId": "eval-policy-returns",
+      "customerId": "ivan",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "policy",
+      "language": "en",
+      "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
+      "tools": [
+        "search_knowledge_base"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 2,
+        "inputTokens": 2039,
+        "outputTokens": 156
+      },
+      "durationMs": 2434
+    }
+  ]
+}

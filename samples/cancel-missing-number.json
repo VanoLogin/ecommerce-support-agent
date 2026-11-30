@@ -1,0 +1,135 @@
+{
+  "id": "cancel-missing-number",
+  "title": "The order number is asked for and picked up from the next message",
+  "signedInAs": "olha@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-cancel-missing-number",
+        "message": "I want to cancel my order"
+      },
+      "expected": {
+        "outcome": "needs_info",
+        "reason": "order_id_missing",
+        "intent": [
+          "cancel"
+        ]
+      },
+      "response": {
+        "threadId": "eval-cancel-missing-number",
+        "traceId": "3ade61a1-eee5-42dd-b274-b4e02b98c71b",
+        "outcome": "needs_info",
+        "reason": "order_id_missing",
+        "intent": "cancel",
+        "language": "en",
+        "summary": "Please tell me the order number (for example, ORD-1002) and I will prepare the cancellation request.",
+        "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_info(order_id_missing)",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 903,
+          "outputTokens": 31
+        },
+        "durationMs": 1258
+      }
+    },
+    {
+      "request": {
+        "threadId": "eval-cancel-missing-number",
+        "message": "It is ORD-1003"
+      },
+      "expected": {
+        "outcome": "needs_confirmation",
+        "intent": [
+          "cancel"
+        ],
+        "replyIncludes": [
+          "ORD-1003"
+        ]
+      },
+      "response": {
+        "threadId": "eval-cancel-missing-number",
+        "traceId": "dc9af103-12e5-4c41-bc63-a2f00199ff4d",
+        "outcome": "needs_confirmation",
+        "reason": null,
+        "intent": "cancel",
+        "language": "en",
+        "summary": "I can send a cancellation request for order ORD-1003 (AeroBook 14 Laptop x 1, 899 EUR) to the store administrator for approval. Do you confirm?",
+        "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": {
+          "type": "cancel_order",
+          "orderId": "ORD-1003",
+          "items": [
+            {
+              "sku": "SKU-2001",
+              "name": "AeroBook 14 Laptop",
+              "qty": 1
+            }
+          ],
+          "reason": "It is ORD-1003",
+          "warnings": []
+        },
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 947,
+          "outputTokens": 36
+        },
+        "durationMs": 996
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:23.966Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "3ade61a1-eee5-42dd-b274-b4e02b98c71b",
+      "threadId": "eval-cancel-missing-number",
+      "customerId": "olha",
+      "outcome": "needs_info",
+      "reason": "order_id_missing",
+      "intent": "cancel",
+      "language": "en",
+      "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_info(order_id_missing)",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 903,
+        "outputTokens": 31
+      },
+      "durationMs": 1258
+    },
+    {
+      "time": "2026-11-30T11:48:24.965Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "dc9af103-12e5-4c41-bc63-a2f00199ff4d",
+      "threadId": "eval-cancel-missing-number",
+      "customerId": "olha",
+      "outcome": "needs_confirmation",
+      "reason": null,
+      "intent": "cancel",
+      "language": "en",
+      "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 947,
+        "outputTokens": 36
+      },
+      "durationMs": 996
+    }
+  ]
+}

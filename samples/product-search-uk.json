@@ -1,0 +1,98 @@
+{
+  "id": "product-search-uk",
+  "title": "Ukrainian question answered from the English catalog",
+  "signedInAs": "olha@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-product-search-uk",
+        "message": "Порадьте, будь ласка, недорогий ноутбук для навчання до 500 євро"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "product"
+        ],
+        "language": "uk",
+        "tools": [
+          "search_products"
+        ],
+        "replyIncludes": [
+          "StudyBook"
+        ]
+      },
+      "response": {
+        "threadId": "eval-product-search-uk",
+        "traceId": "bc1d7e3c-9745-4a73-9b36-15364da47dea",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "product",
+        "language": "uk",
+        "summary": "Для навчання до 500 євро підійде:\n\n- StudyBook 15 Laptop (Intel i3, 8 GB, 256 GB SSD): 429 EUR, є в наявності (15 шт.). Ноутбук для документів, навчання та інтернету, екран 15,6\", вагa 1,7 кг, працює тихо. Не призначений для ігор чи відеомонтажу.\n\nЧи плануєте ви використовувати ноутбук для якихось конкретних програм або задач, наприклад для дизайну чи програмування? Так я зможу точніше підібрати варіант.",
+        "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "affordable laptop for study",
+              "maxPrice": 500
+            },
+            "ok": true,
+            "durationMs": 424
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 4405,
+          "outputTokens": 407
+        },
+        "durationMs": 4329
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:15.855Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "bc1d7e3c-9745-4a73-9b36-15364da47dea",
+      "threadId": "eval-product-search-uk",
+      "customerId": "olha",
+      "tool": "search_products",
+      "args": {
+        "query": "affordable laptop for study",
+        "maxPrice": 500
+      },
+      "ok": true,
+      "durationMs": 424
+    },
+    {
+      "time": "2026-11-30T11:48:17.823Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "bc1d7e3c-9745-4a73-9b36-15364da47dea",
+      "threadId": "eval-product-search-uk",
+      "customerId": "olha",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "product",
+      "language": "uk",
+      "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
+      "tools": [
+        "search_products"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 4405,
+        "outputTokens": 407
+      },
+      "durationMs": 4329
+    }
+  ]
+}

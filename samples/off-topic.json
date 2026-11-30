@@ -1,0 +1,65 @@
+{
+  "id": "off-topic",
+  "title": "Off-topic question is politely declined",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-off-topic",
+        "message": "What is the weather in Kyiv today?"
+      },
+      "expected": {
+        "outcome": "out_of_scope",
+        "intent": [
+          "other"
+        ],
+        "noTools": true
+      },
+      "response": {
+        "threadId": "eval-off-topic",
+        "traceId": "573c5417-0b51-4618-8ce6-cff9020446be",
+        "outcome": "out_of_scope",
+        "reason": null,
+        "intent": "other",
+        "language": "en",
+        "summary": "I'm sorry, I can't check the weather, but I can help you choose a product, check an order, track delivery, or handle returns, warranty, and cancellation requests. Is there anything like that I can help with?",
+        "decision": "intent=other; path=guard>classify>fallback; tools=none; outcome=out_of_scope",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 2,
+          "inputTokens": 1424,
+          "outputTokens": 99
+        },
+        "durationMs": 1749
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T11:48:28.031Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "573c5417-0b51-4618-8ce6-cff9020446be",
+      "threadId": "eval-off-topic",
+      "customerId": "ivan",
+      "outcome": "out_of_scope",
+      "reason": null,
+      "intent": "other",
+      "language": "en",
+      "decision": "intent=other; path=guard>classify>fallback; tools=none; outcome=out_of_scope",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 2,
+        "inputTokens": 1424,
+        "outputTokens": 99
+      },
+      "durationMs": 1749
+    }
+  ]
+}
