@@ -1,0 +1,20 @@
+node_modules
+.git
+.gitignore
+
+# Secrets and local runtime data never go into the image
+.env
+.env.*
+!.env.example
+var
+
+# Not needed at runtime
+tests
+scripts
+evals
+samples
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+.DS_Store

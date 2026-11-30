@@ -1,0 +1,40 @@
+# The assistant and its vector database.
+#
+#   docker compose up --build        start (chat: http://localhost:3000, admin: http://localhost:3000/admin)
+#   docker compose down -v           stop and delete all stored data
+#
+# The API key is read from .env next to this file; it never ends up in the image.
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # Inside the container the app always listens on 3000; PORT only changes the published port.
+      PORT: "3000"
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - app_data:/app/var
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.2
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      # The image has no curl or wget, so the port is probed with bash.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  qdrant_data:
