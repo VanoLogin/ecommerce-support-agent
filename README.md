@@ -38,33 +38,35 @@ A small online store gets the same questions all day: what to buy, where an orde
 
 ## Architecture
 
+**Components**
+
 ```mermaid
 flowchart LR
     C[Customer chat] -->|HTTP, SSE| API[HTTP API and auth]
     AD[Admin page] -->|HTTP| API
     API --> CS[Chat service]
-    CS --> G
+    CS --> G[LangGraph workflow]
+    G --> D[(Catalog, orders,<br/>knowledge base)]
+    G --> Q[(Approval requests<br/>and tickets)]
+    API -->|decision| AP[Approval service]
+    AP --> Q
+    AP -->|approved: change the order| D
+```
 
-    subgraph G[LangGraph state graph]
-        direction LR
-        guard --> classify
-        guard -- blocked --> refuse
-        classify --> product_agent
-        classify --> order_agent
-        classify --> policy_rag
-        classify --> fallback
-        classify --> prepare_request --> submit_request
-        classify --> escalate
-        classify -- unsafe --> refuse
-    end
+**Workflow of one turn**
 
-    product_agent --> CAT[(Catalog and vector search)]
-    order_agent --> ORD[(Orders and requests, read only)]
-    policy_rag --> KB[(Knowledge base vector search)]
-    submit_request --> Q[(Approval queue)]
-    escalate --> T[(Tickets)]
-    API -- administrator decision --> Q
-    Q -- approved --> EX[Code executes the change]
+```mermaid
+flowchart LR
+    M([message]) --> guard
+    guard -->|blocked| refuse
+    guard --> classify
+    classify --> product_agent
+    classify --> order_agent
+    classify --> policy_rag
+    classify -->|cancel, return| prepare_request --> submit_request
+    classify -->|human, or a failed step| escalate
+    classify --> fallback
+    classify -->|unsafe| refuse
 ```
 
 | Component                           | Role                                                                                                     |
