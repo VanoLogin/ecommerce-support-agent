@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data: conversation memory, records, logs, vector cache
+var/
+evals/reports/
+
+*.log
+.DS_Store

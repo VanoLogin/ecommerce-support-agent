@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ivan",
+    "name": "Ivan Kovalenko",
+    "email": "ivan@example.com",
+    "role": "customer",
+    "passwordHash": "scrypt:959fa86ee77c9974d26c53614ac43dba:d245a871baad5c10cb7956acbfb3e15bf5e6d3233bed54a7548f123a78c88e7d"
+  },
+  {
+    "id": "olha",
+    "name": "Olha Shevchenko",
+    "email": "olha@example.com",
+    "role": "customer",
+    "passwordHash": "scrypt:a8918366df01da55f2c55f6e388d6c54:ae1b08741b062a0f5c52d8716cf0a35829c8ca2be89f939eebc13288bd4aedc8"
+  },
+  {
+    "id": "petro",
+    "name": "Petro Melnyk",
+    "email": "petro@example.com",
+    "role": "customer",
+    "passwordHash": "scrypt:ac2a0e113f2cf4c7c7f0e8a676eeaa89:8ad347877757d2111f9f66bc94ac93c5c72c5774643f19b419a26af9fb4cb786"
+  },
+  {
+    "id": "admin",
+    "name": "Store Administrator",
+    "email": "admin@login-net.example",
+    "role": "admin",
+    "passwordHash": "scrypt:357b5eb5065e6a54eefd6d993218a45c:1e9b661cd69270973cad60b2929ab458b09453e63d6b8ee9c9db3d0f858cd059"
+  }
+]

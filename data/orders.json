@@ -1,0 +1,136 @@
+[
+  {
+    "id": "ORD-1001",
+    "customerEmail": "ivan@example.com",
+    "status": "shipped",
+    "createdDaysAgo": 5,
+    "items": [
+      { "sku": "SKU-3001", "name": "SilentWave 700 Headphones", "qty": 1, "price": 199 },
+      { "sku": "SKU-6001", "name": "QuickCharge 65W Charger", "qty": 1, "price": 35 }
+    ],
+    "total": 234,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "1 Prykladna St, Kyiv",
+      "tracking": "UA123456789",
+      "carrier": "Nova Poshta",
+      "estimatedInDays": 2
+    }
+  },
+  {
+    "id": "ORD-1002",
+    "customerEmail": "ivan@example.com",
+    "status": "delivered",
+    "createdDaysAgo": 21,
+    "items": [{ "sku": "SKU-8001", "name": "KeyCraft 75 Keyboard", "qty": 1, "price": 99 }],
+    "total": 99,
+    "currency": "EUR",
+    "shipping": {
+      "method": "pickup",
+      "address": "Pickup point #12, Kyiv",
+      "tracking": null,
+      "carrier": null,
+      "deliveredDaysAgo": 18
+    }
+  },
+  {
+    "id": "ORD-1003",
+    "customerEmail": "olha@example.com",
+    "status": "processing",
+    "createdDaysAgo": 1,
+    "items": [{ "sku": "SKU-2001", "name": "AeroBook 14 Laptop", "qty": 1, "price": 899 }],
+    "total": 899,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "10 Svobody Ave, Lviv",
+      "tracking": null,
+      "carrier": null,
+      "estimatedInDays": 4
+    }
+  },
+  {
+    "id": "ORD-1004",
+    "customerEmail": "petro@example.com",
+    "status": "cancelled",
+    "createdDaysAgo": 10,
+    "items": [{ "sku": "SKU-1003", "name": "Pixelio Mini Smartphone", "qty": 1, "price": 249 }],
+    "total": 249,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "5 Derybasivska St, Odesa",
+      "tracking": null,
+      "carrier": null
+    },
+    "cancelReason": "Item went out of stock; payment refunded"
+  },
+  {
+    "id": "ORD-1005",
+    "customerEmail": "ivan@example.com",
+    "status": "delivered",
+    "createdDaysAgo": 6,
+    "items": [{ "sku": "SKU-4004", "name": "CleanBot S2 Robot Vacuum", "qty": 1, "price": 329 }],
+    "total": 329,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "1 Prykladna St, Kyiv",
+      "tracking": "UA987654321",
+      "carrier": "Nova Poshta",
+      "deliveredDaysAgo": 3
+    }
+  },
+  {
+    "id": "ORD-1006",
+    "customerEmail": "petro@example.com",
+    "status": "shipped",
+    "createdDaysAgo": 2,
+    "items": [
+      { "sku": "SKU-5001", "name": "FitPulse 3 Smartwatch", "qty": 1, "price": 149 },
+      { "sku": "SKU-3002", "name": "SilentWave Buds", "qty": 2, "price": 119 }
+    ],
+    "total": 387,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "3 Sumska St, Kharkiv",
+      "tracking": "UA555000111",
+      "carrier": "Ukrposhta",
+      "estimatedInDays": 3
+    }
+  },
+  {
+    "id": "ORD-1007",
+    "customerEmail": "olha@example.com",
+    "status": "delivered",
+    "createdDaysAgo": 9,
+    "items": [{ "sku": "SKU-3002", "name": "SilentWave Buds", "qty": 1, "price": 119 }],
+    "total": 119,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "10 Svobody Ave, Lviv",
+      "tracking": "UA222333444",
+      "carrier": "Nova Poshta",
+      "deliveredDaysAgo": 6
+    }
+  },
+  {
+    "id": "ORD-1008",
+    "customerEmail": "petro@example.com",
+    "status": "processing",
+    "createdDaysAgo": 0,
+    "items": [{ "sku": "SKU-7002", "name": "GameView 24\" Monitor", "qty": 1, "price": 189 }],
+    "total": 189,
+    "currency": "EUR",
+    "shipping": {
+      "method": "courier",
+      "address": "5 Derybasivska St, Odesa",
+      "tracking": null,
+      "carrier": null,
+      "estimatedInDays": 5
+    }
+  }
+]
