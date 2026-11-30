@@ -41,14 +41,14 @@ A small online store gets the same questions all day: what to buy, where an orde
 **Components**
 
 ```mermaid
-flowchart LR
+flowchart TD
     C[Customer chat] -->|HTTP, SSE| API[HTTP API and auth]
     AD[Admin page] -->|HTTP| API
     API --> CS[Chat service]
-    CS --> G[LangGraph workflow]
-    G --> D[(Catalog, orders,<br/>knowledge base)]
-    G --> Q[(Approval requests<br/>and tickets)]
     API -->|decision| AP[Approval service]
+    CS --> G[LangGraph workflow]
+    G --> D[(Catalog, orders, knowledge base)]
+    G --> Q[(Approval requests and tickets)]
     AP --> Q
     AP -->|approved: change the order| D
 ```
