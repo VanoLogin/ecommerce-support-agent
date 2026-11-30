@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOGiN_net admin</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LOGiN_net administration</h1>
+      <span id="who" class="muted"></span>
+      <button id="sign-out" type="button" class="secondary hidden">Sign out</button>
+    </header>
+
+    <main class="wide">
+      <form id="login" class="login card hidden">
+        <h2>Administrator sign-in</h2>
+        <input id="email" type="email" placeholder="E-mail" autocomplete="username" value="admin@login-net.example" required />
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit">Sign in</button>
+        <div id="login-error" class="error"></div>
+        <div class="muted">Demo administrator: admin@login-net.example / admin123</div>
+      </form>
+
+      <div id="panel" class="hidden">
+        <section>
+          <div class="toolbar">
+            <h2>Approval requests</h2>
+            <label class="muted" for="filter">Show</label>
+            <select id="filter">
+              <option value="pending">Pending</option>
+              <option value="">All</option>
+            </select>
+            <button id="refresh" type="button" class="secondary">Refresh</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Request</th>
+                <th>Order and items</th>
+                <th>Customer</th>
+                <th>Reason given</th>
+                <th>Status</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="approvals"></tbody>
+          </table>
+          <div id="approvals-empty" class="muted hidden">No requests.</div>
+        </section>
+
+        <section>
+          <div class="toolbar"><h2>Tickets for human operators</h2></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Customer</th>
+                <th>Reason</th>
+                <th>Last messages</th>
+              </tr>
+            </thead>
+            <tbody id="tickets"></tbody>
+          </table>
+          <div id="tickets-empty" class="muted hidden">No tickets.</div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/assets/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOGiN_net support</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LOGiN_net support assistant</h1>
+      <span id="who" class="muted"></span>
+      <button id="new-thread" type="button" class="secondary hidden">New conversation</button>
+      <button id="sign-out" type="button" class="secondary hidden">Sign out</button>
+    </header>
+
+    <main>
+      <div id="unavailable" class="banner hidden">The assistant is temporarily unavailable. Please try again later.</div>
+
+      <form id="login" class="login card hidden">
+        <h2>Sign in</h2>
+        <input id="email" type="email" placeholder="E-mail" autocomplete="username" required />
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit">Sign in</button>
+        <div id="login-error" class="error"></div>
+        <div class="muted">Demo customers:</div>
+        <div id="demo-accounts" class="demo-accounts"></div>
+      </form>
+
+      <div id="chat" class="hidden">
+        <div id="log"></div>
+        <form id="composer">
+          <input id="text" placeholder="Ask about products, your orders, delivery or returns" autocomplete="off" maxlength="2000" />
+          <button id="send" type="submit">Send</button>
+        </form>
+        <div id="requests" class="muted hidden">
+          <strong>Your requests</strong>
+          <ul id="request-list"></ul>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/assets/chat.js"></script>
+  </body>
+</html>
