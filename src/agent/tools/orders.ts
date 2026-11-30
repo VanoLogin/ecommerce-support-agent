@@ -5,10 +5,10 @@
  */
 import * as z from "zod";
 import { tool, type ToolRuntime } from "langchain";
-import { calculateDelivery, DeliveryZoneSchema } from "../../domain/delivery.js";
 import type { Order } from "../../domain/types.js";
 import type { AgentDeps } from "../deps.js";
 import type { ContextSchema } from "../state.js";
+import { createDeliveryTool } from "./delivery.js";
 
 type Runtime = ToolRuntime<unknown, typeof ContextSchema>;
 
@@ -61,24 +61,6 @@ export function createOrderTools(deps: Pick<AgentDeps, "orders" | "approvals" | 
     },
   );
 
-  const deliveryQuote = tool(
-    async ({ zone, orderTotal, skus }) => {
-      // Oversized items are identified from the catalog, not from what the model says.
-      const bulky = (skus ?? []).some((sku) => deps.catalog.find(sku)?.bulky === true);
-      return calculateDelivery({ zone, orderTotal, bulky });
-    },
-    {
-      name: "calculate_delivery",
-      description:
-        "Delivery cost and time by store rules. Zones: kyiv (courier in Kyiv), ukraine (Nova Poshta / Ukrposhta), eu (EU countries), pickup (pickup point).",
-      schema: z.object({
-        zone: DeliveryZoneSchema.describe("Delivery zone"),
-        orderTotal: z.number().nonnegative().describe("Order total in EUR"),
-        skus: z.array(z.string()).optional().describe("SKUs in the order, needed to account for oversized items"),
-      }),
-    },
-  );
-
   const getMyRequests = tool(
     async (_input, runtime: Runtime) => {
       const email = runtime.context?.customerEmail;
@@ -101,5 +83,5 @@ export function createOrderTools(deps: Pick<AgentDeps, "orders" | "approvals" | 
     },
   );
 
-  return [getOrderStatus, listMyOrders, deliveryQuote, getMyRequests];
+  return [getOrderStatus, listMyOrders, getMyRequests, createDeliveryTool(deps)];
 }

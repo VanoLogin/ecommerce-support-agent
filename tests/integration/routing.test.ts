@@ -4,7 +4,7 @@ import { fakeModel } from "@langchain/core/testing";
 import { describe, expect, it } from "vitest";
 import { TurnResultSchema } from "../../src/app/turn-result.js";
 import type { Ticket } from "../../src/domain/types.js";
-import { createHarness, failingClassifier, IVAN, logged, messagesOfCall, OLHA, session } from "../helpers/harness.js";
+import { createHarness, failingClassifier, flakyClassifier, IVAN, logged, messagesOfCall, OLHA, session } from "../helpers/harness.js";
 
 describe("routing", () => {
   it("product: the agent searches the catalog and the result records the tool call", async () => {
@@ -32,6 +32,18 @@ describe("routing", () => {
     const toolResult = messagesOfCall(agent, 1).find(isToolMessage)?.text ?? "";
     expect(toolResult).toContain("SKU-3002");
     expect(toolResult).not.toContain("SKU-3001");
+  });
+
+  it("product: the delivery quote for an oversized item comes from the store rules", async () => {
+    const agent = fakeModel()
+      .respondWithTools([{ name: "calculate_delivery", args: { zone: "ukraine", orderTotal: 399, skus: ["SKU-5002"] } }])
+      .respond(new AIMessage("Delivery of the scooter costs 9 EUR."));
+    const harness = await createHarness({ intent: "product", agent });
+
+    const result = await harness.chat.run({ message: "how much is delivery of the RideOn 350 scooter?" }, session(IVAN));
+
+    expect(result.toolCalls).toEqual([expect.objectContaining({ name: "calculate_delivery", ok: true })]);
+    expect(messagesOfCall(agent, 1).find(isToolMessage)?.text).toContain('"cost":9');
   });
 
   it("order: the customer sees their own order", async () => {
@@ -142,6 +154,17 @@ describe("failure handling", () => {
     expect(result.summary).not.toContain("503");
     expect(result.ticket?.reason).toContain("503 provider down");
     expect(logged(harness, "node.failed")[0]).toMatchObject({ node: "product_agent", error: "503 provider down" });
+  });
+
+  it("a classification that came back truncated is retried once", async () => {
+    const agent = fakeModel().respond(new AIMessage("Hello!"));
+    const harness = await createHarness({ classifier: flakyClassifier(1, "other"), agent });
+
+    const result = await harness.chat.run({ message: "hi" }, session(IVAN));
+
+    expect(result).toMatchObject({ outcome: "out_of_scope", intent: "other", summary: "Hello!" });
+    expect(logged(harness, "classify.retry")).toHaveLength(1);
+    expect(await harness.records.list("tickets")).toEqual([]);
   });
 
   it("a failing classifier escalates too", async () => {

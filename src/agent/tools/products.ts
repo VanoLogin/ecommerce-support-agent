@@ -5,6 +5,7 @@ import { settings } from "../../config/settings.js";
 import { productToText, summarizeProduct } from "../../domain/catalog.js";
 import type { Product } from "../../domain/types.js";
 import type { AgentDeps } from "../deps.js";
+import { createDeliveryTool } from "./delivery.js";
 
 export function createProductTools(deps: Pick<AgentDeps, "catalog" | "stores">) {
   const { catalog } = deps;
@@ -71,5 +72,5 @@ export function createProductTools(deps: Pick<AgentDeps, "catalog" | "stores">) 
     },
   );
 
-  return [searchProducts, getProduct, checkStock, compareProducts];
+  return [searchProducts, getProduct, checkStock, compareProducts, createDeliveryTool(deps)];
 }

@@ -91,16 +91,16 @@ describe("input limits", () => {
 describe("what a compromised model cannot do", () => {
   it("has only read-only tools to call", async () => {
     const harness = await createHarness();
-    const names = [...createProductTools(harness.deps), ...createOrderTools(harness.deps)].map((tool) => tool.name);
+    const names = [...new Set([...createProductTools(harness.deps), ...createOrderTools(harness.deps)].map((tool) => tool.name))];
 
     expect(names).toEqual([
       "search_products",
       "get_product",
       "check_stock",
       "compare_products",
+      "calculate_delivery",
       "get_order_status",
       "list_my_orders",
-      "calculate_delivery",
       "get_my_requests",
     ]);
     expect(names.filter((name) => /cancel|refund|create|update|delete|approve|return_order/.test(name))).toEqual([]);

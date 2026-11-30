@@ -112,6 +112,19 @@ export function failingClassifier(error: Error): BaseChatModel {
   } as unknown as BaseChatModel;
 }
 
+/** A classifier that fails the given number of times and then answers. */
+export function flakyClassifier(failures: number, intent: Intent): BaseChatModel {
+  let calls = 0;
+  return {
+    withStructuredOutput: () =>
+      RunnableLambda.from(async () => {
+        calls += 1;
+        if (calls <= failures) throw new Error("Could not parse response content as the length limit was reached");
+        return { intent, language: "en", searchQuery: "" };
+      }),
+  } as unknown as BaseChatModel;
+}
+
 /** A classifier that answers with the given intents in order (the last one repeats) and counts its calls. */
 export function scriptedClassifier(intents: [Intent, ...Intent[]], language = "en"): { model: BaseChatModel; calls: () => number } {
   let calls = 0;

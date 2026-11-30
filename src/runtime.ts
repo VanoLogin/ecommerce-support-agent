@@ -86,10 +86,11 @@ export async function createAssistant(domain: Domain, logger: Logger, options: A
     checkpointer = SqliteSaver.fromConnString(settings.paths.checkpoints);
   }
 
-  const translator = createChatModel(provider, models.classifier, { maxTokens: 800 });
+  // Budgets leave room for reasoning tokens some models emit before the answer.
+  const translator = createChatModel(provider, models.classifier, { maxTokens: 2000 });
   const graph = createSupportGraph({
     models: {
-      classifier: createChatModel(provider, models.classifier, { maxTokens: 300 }),
+      classifier: createChatModel(provider, models.classifier, { maxTokens: 500 }),
       agent: createChatModel(provider, models.agent),
       translator,
     },
