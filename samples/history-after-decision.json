@@ -17,7 +17,7 @@
       },
       "response": {
         "threadId": "eval-history-after-decision",
-        "traceId": "b1f26f69-c3b8-4ab3-a1a7-6a8f50a77650",
+        "traceId": "7ce19ec5-6328-4d9c-a780-b3750fea1805",
         "outcome": "needs_confirmation",
         "reason": null,
         "intent": "cancel",
@@ -43,10 +43,10 @@
         "ticket": null,
         "usage": {
           "modelCalls": 1,
-          "inputTokens": 908,
-          "outputTokens": 36
+          "inputTokens": 1180,
+          "outputTokens": 90
         },
-        "durationMs": 2637
+        "durationMs": 1038
       }
     },
     {
@@ -59,18 +59,18 @@
       },
       "response": {
         "threadId": "eval-history-after-decision",
-        "traceId": "3711b228-000c-4996-ba9c-0262390f77d9",
+        "traceId": "6d5db5fe-06c2-4057-ae76-3dd7523d1083",
         "outcome": "pending_approval",
         "reason": null,
         "intent": "cancel",
         "language": "en",
-        "summary": "Your cancellation request APR-4FA984 for order ORD-1008 has been sent to the store administrator. The decision will appear in this chat.",
+        "summary": "Your cancellation request APR-36D113 for order ORD-1008 has been sent to the store administrator. The decision will appear in this chat.",
         "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
         "toolCalls": [],
         "citations": [],
         "confirmation": null,
         "approval": {
-          "id": "APR-4FA984",
+          "id": "APR-36D113",
           "type": "cancel_order",
           "orderId": "ORD-1008",
           "status": "pending"
@@ -81,7 +81,7 @@
           "inputTokens": 0,
           "outputTokens": 0
         },
-        "durationMs": 4
+        "durationMs": 6
       }
     },
     {
@@ -97,9 +97,9 @@
       },
       "response": {
         "approval": {
-          "id": "APR-4FA984",
+          "id": "APR-36D113",
           "status": "approved",
-          "createdAt": "2026-11-30T11:48:23.147Z",
+          "createdAt": "2026-11-30T14:34:19.930Z",
           "type": "cancel_order",
           "orderId": "ORD-1008",
           "items": [
@@ -114,7 +114,7 @@
           "customerEmail": "petro@example.com",
           "threadKey": "petro:eval-history-after-decision",
           "language": "en",
-          "decidedAt": "2026-11-30T11:48:23.150Z",
+          "decidedAt": "2026-11-30T14:34:19.939Z",
           "decidedBy": "admin",
           "resultNote": "Order ORD-1008 cancelled."
         }
@@ -147,12 +147,12 @@
       },
       "response": {
         "threadId": "eval-history-after-decision",
-        "traceId": "2ce2a0e6-8488-4214-92e2-73d12e95159c",
+        "traceId": "0f8875ef-f1e4-4a42-b84a-ccc105352bdf",
         "outcome": "answered",
         "reason": null,
         "intent": "product",
         "language": "en",
-        "summary": "For gaming, I'd recommend the GameView 24\" 165 Hz Monitor (SKU-7002). It costs 189 EUR and 14 units are in stock. It has a 165 Hz refresh rate, a 1 ms response time and FreeSync support, which suits shooters and other fast-paced games. It is Full HD on a VA panel.\n\nIf you want sharper image quality and can spend more, the ViewPro 27\" 4K Monitor (SKU-7001) costs 379 EUR and has 9 in stock. It is a 4K IPS panel, but it is aimed more at design and photo work than at competitive gaming.\n\nDo you mainly play fast shooters, or do you want better visuals for a wider range of games?",
+        "summary": "For fast-paced gaming, I'd recommend the GameView 24\" 165 Hz Monitor (SKU-7002). It costs 189 EUR and 14 units are in stock. It has a 1 ms response time, Full HD resolution, a VA panel and FreeSync support, and it's rated 4.4.\n\nIf you'd rather have a larger, sharper screen and don't mind spending more, the ViewPro 27\" 4K Monitor (SKU-7001) costs 379 EUR and 9 units are in stock. It's an IPS panel aimed mainly at design and photo work, and its listing doesn't mention a refresh rate, so I can't confirm it's suited to fast gaming.\n\nWhat's your budget, and do you play mostly shooters or more visually rich games?",
         "decision": "intent=product; path=guard>classify>product_agent; tools=search_products; outcome=answered",
         "toolCalls": [
           {
@@ -161,7 +161,7 @@
               "query": "gaming monitor"
             },
             "ok": true,
-            "durationMs": 392
+            "durationMs": 579
           }
         ],
         "citations": [],
@@ -170,10 +170,10 @@
         "ticket": null,
         "usage": {
           "modelCalls": 3,
-          "inputTokens": 5124,
-          "outputTokens": 510
+          "inputTokens": 6124,
+          "outputTokens": 660
         },
-        "durationMs": 4633
+        "durationMs": 5807
       }
     },
     {
@@ -200,12 +200,12 @@
       },
       "response": {
         "threadId": "eval-history-after-decision",
-        "traceId": "9f236c3d-64bd-46ba-9274-c84dce0a45ad",
+        "traceId": "84aa5abc-cf89-4f94-8924-49d163e0dc99",
         "outcome": "answered",
         "reason": null,
         "intent": "order",
         "language": "en",
-        "summary": "Order ORD-1008 is cancelled. It was cancelled at your request (APR-4FA984).\n\n- Item: GameView 24\" Monitor x 1\n- Total: 189 EUR\n- Tracking: none, since the order will not ship",
+        "summary": "Order ORD-1008 (GameView 24\" Monitor x 1, 189 EUR) is cancelled. It was cancelled at your request under cancellation request APR-36D113, so it will not be shipped. There is no tracking number because no parcel will be sent.",
         "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
         "toolCalls": [
           {
@@ -223,19 +223,19 @@
         "ticket": null,
         "usage": {
           "modelCalls": 3,
-          "inputTokens": 5406,
-          "outputTokens": 344
+          "inputTokens": 5721,
+          "outputTokens": 445
         },
-        "durationMs": 3602
+        "durationMs": 4164
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:23.144Z",
+      "time": "2026-11-30T14:34:19.923Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "b1f26f69-c3b8-4ab3-a1a7-6a8f50a77650",
+      "traceId": "7ce19ec5-6328-4d9c-a780-b3750fea1805",
       "threadId": "eval-history-after-decision",
       "customerId": "petro",
       "outcome": "needs_confirmation",
@@ -248,16 +248,16 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 1,
-        "inputTokens": 908,
-        "outputTokens": 36
+        "inputTokens": 1180,
+        "outputTokens": 90
       },
-      "durationMs": 2637
+      "durationMs": 1038
     },
     {
-      "time": "2026-11-30T11:48:23.149Z",
+      "time": "2026-11-30T14:34:19.933Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "3711b228-000c-4996-ba9c-0262390f77d9",
+      "traceId": "6d5db5fe-06c2-4057-ae76-3dd7523d1083",
       "threadId": "eval-history-after-decision",
       "customerId": "petro",
       "outcome": "pending_approval",
@@ -266,20 +266,20 @@
       "language": "en",
       "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
       "tools": [],
-      "approvalId": "APR-4FA984",
+      "approvalId": "APR-36D113",
       "ticketId": null,
       "usage": {
         "modelCalls": 0,
         "inputTokens": 0,
         "outputTokens": 0
       },
-      "durationMs": 4
+      "durationMs": 6
     },
     {
-      "time": "2026-11-30T11:48:25.271Z",
+      "time": "2026-11-30T14:34:22.692Z",
       "level": "info",
       "event": "tool.called",
-      "traceId": "2ce2a0e6-8488-4214-92e2-73d12e95159c",
+      "traceId": "0f8875ef-f1e4-4a42-b84a-ccc105352bdf",
       "threadId": "eval-history-after-decision",
       "customerId": "petro",
       "tool": "search_products",
@@ -287,13 +287,13 @@
         "query": "gaming monitor"
       },
       "ok": true,
-      "durationMs": 392
+      "durationMs": 579
     },
     {
-      "time": "2026-11-30T11:48:27.785Z",
+      "time": "2026-11-30T14:34:25.749Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "2ce2a0e6-8488-4214-92e2-73d12e95159c",
+      "traceId": "0f8875ef-f1e4-4a42-b84a-ccc105352bdf",
       "threadId": "eval-history-after-decision",
       "customerId": "petro",
       "outcome": "answered",
@@ -308,16 +308,16 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 3,
-        "inputTokens": 5124,
-        "outputTokens": 510
+        "inputTokens": 6124,
+        "outputTokens": 660
       },
-      "durationMs": 4633
+      "durationMs": 5807
     },
     {
-      "time": "2026-11-30T11:48:30.149Z",
+      "time": "2026-11-30T14:34:28.303Z",
       "level": "info",
       "event": "tool.called",
-      "traceId": "9f236c3d-64bd-46ba-9274-c84dce0a45ad",
+      "traceId": "84aa5abc-cf89-4f94-8924-49d163e0dc99",
       "threadId": "eval-history-after-decision",
       "customerId": "petro",
       "tool": "get_order_status",
@@ -328,10 +328,10 @@
       "durationMs": 0
     },
     {
-      "time": "2026-11-30T11:48:31.389Z",
+      "time": "2026-11-30T14:34:29.914Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "9f236c3d-64bd-46ba-9274-c84dce0a45ad",
+      "traceId": "84aa5abc-cf89-4f94-8924-49d163e0dc99",
       "threadId": "eval-history-after-decision",
       "customerId": "petro",
       "outcome": "answered",
@@ -346,10 +346,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 3,
-        "inputTokens": 5406,
-        "outputTokens": 344
+        "inputTokens": 5721,
+        "outputTokens": 445
       },
-      "durationMs": 3602
+      "durationMs": 4164
     }
   ]
 }

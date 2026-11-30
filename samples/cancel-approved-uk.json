@@ -21,12 +21,12 @@
       },
       "response": {
         "threadId": "eval-cancel-approved-uk",
-        "traceId": "ec01d478-6c59-41e4-8eb5-400ec9e90016",
+        "traceId": "c756169d-f6ff-48c5-9a3c-8334d34f9635",
         "outcome": "needs_confirmation",
         "reason": null,
         "intent": "cancel",
         "language": "uk",
-        "summary": "Я можу надіслати запит на скасування замовлення ORD-1003 (AeroBook 14 Laptop x 1, 899 EUR) адміністратору магазину для затвердження. Ви підтверджуєте?",
+        "summary": "Я можу надіслати запит на скасування замовлення ORD-1003 (AeroBook 14 Laptop x 1, 899 EUR) адміністратору магазину для схвалення. Ви підтверджуєте?",
         "decision": "intent=cancel; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
         "toolCalls": [],
         "citations": [],
@@ -47,10 +47,10 @@
         "ticket": null,
         "usage": {
           "modelCalls": 2,
-          "inputTokens": 1114,
-          "outputTokens": 121
+          "inputTokens": 1386,
+          "outputTokens": 167
         },
-        "durationMs": 2518
+        "durationMs": 1977
       }
     },
     {
@@ -68,18 +68,18 @@
       },
       "response": {
         "threadId": "eval-cancel-approved-uk",
-        "traceId": "1427ece0-0eb5-4564-a528-a7f67c720c8d",
+        "traceId": "379e5f68-2e84-45ed-9536-001781b08b37",
         "outcome": "pending_approval",
         "reason": null,
         "intent": "cancel",
         "language": "uk",
-        "summary": "Ваш запит на скасування APR-F8F7D6 для замовлення ORD-1003 надіслано адміністратору магазину. Рішення з'явиться в цьому чаті.",
+        "summary": "Ваш запит на скасування APR-16D119 для замовлення ORD-1003 надіслано адміністратору магазину. Рішення з'явиться в цьому чаті.",
         "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
         "toolCalls": [],
         "citations": [],
         "confirmation": null,
         "approval": {
-          "id": "APR-F8F7D6",
+          "id": "APR-16D119",
           "type": "cancel_order",
           "orderId": "ORD-1003",
           "status": "pending"
@@ -87,10 +87,10 @@
         "ticket": null,
         "usage": {
           "modelCalls": 1,
-          "inputTokens": 180,
-          "outputTokens": 64
+          "inputTokens": 177,
+          "outputTokens": 61
         },
-        "durationMs": 709
+        "durationMs": 1080
       }
     },
     {
@@ -106,9 +106,9 @@
       },
       "response": {
         "approval": {
-          "id": "APR-F8F7D6",
+          "id": "APR-16D119",
           "status": "approved",
-          "createdAt": "2026-11-30T11:48:22.629Z",
+          "createdAt": "2026-11-30T14:34:20.437Z",
           "type": "cancel_order",
           "orderId": "ORD-1003",
           "items": [
@@ -123,7 +123,7 @@
           "customerEmail": "olha@example.com",
           "threadKey": "olha:eval-cancel-approved-uk",
           "language": "uk",
-          "decidedAt": "2026-11-30T11:48:23.338Z",
+          "decidedAt": "2026-11-30T14:34:21.524Z",
           "decidedBy": "admin",
           "resultNote": "Order ORD-1003 cancelled."
         }
@@ -146,12 +146,12 @@
       },
       "response": {
         "threadId": "eval-cancel-approved-uk",
-        "traceId": "e938e98b-6ff8-49d9-b270-09b0eca92d07",
+        "traceId": "5b3acd57-78ef-454c-9c59-0eb01a72c2f1",
         "outcome": "answered",
         "reason": null,
         "intent": "order",
         "language": "uk",
-        "summary": "Замовлення ORD-1003 скасовано за вашим запитом (APR-F8F7D6).\n\n- Товар: AeroBook 14 Laptop x 1\n- Сума: 899 EUR\n- Адреса доставки: вул. Свободи, 10, Львів\n- Трек-номер: немає, оскільки відправлення не було створено",
+        "summary": "Замовлення ORD-1003 скасовано за вашим запитом (APR-16D119).\n\n- Товар: AeroBook 14 Laptop x 1\n- Сума: 899 EUR\n- Доставка: кур'єром на адресу Львів, пр. Свободи, 10\n- Трекінг-номер: немає, відправлення не оформлювалося",
         "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
         "toolCalls": [
           {
@@ -169,19 +169,19 @@
         "ticket": null,
         "usage": {
           "modelCalls": 3,
-          "inputTokens": 5022,
-          "outputTokens": 498
+          "inputTokens": 5273,
+          "outputTokens": 473
         },
-        "durationMs": 4707
+        "durationMs": 4194
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:22.627Z",
+      "time": "2026-11-30T14:34:20.434Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "ec01d478-6c59-41e4-8eb5-400ec9e90016",
+      "traceId": "c756169d-f6ff-48c5-9a3c-8334d34f9635",
       "threadId": "eval-cancel-approved-uk",
       "customerId": "olha",
       "outcome": "needs_confirmation",
@@ -194,16 +194,16 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 2,
-        "inputTokens": 1114,
-        "outputTokens": 121
+        "inputTokens": 1386,
+        "outputTokens": 167
       },
-      "durationMs": 2518
+      "durationMs": 1977
     },
     {
-      "time": "2026-11-30T11:48:23.337Z",
+      "time": "2026-11-30T14:34:21.515Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "1427ece0-0eb5-4564-a528-a7f67c720c8d",
+      "traceId": "379e5f68-2e84-45ed-9536-001781b08b37",
       "threadId": "eval-cancel-approved-uk",
       "customerId": "olha",
       "outcome": "pending_approval",
@@ -212,20 +212,20 @@
       "language": "uk",
       "decision": "intent=cancel; path=submit_request; tools=none; outcome=pending_approval",
       "tools": [],
-      "approvalId": "APR-F8F7D6",
+      "approvalId": "APR-16D119",
       "ticketId": null,
       "usage": {
         "modelCalls": 1,
-        "inputTokens": 180,
-        "outputTokens": 64
+        "inputTokens": 177,
+        "outputTokens": 61
       },
-      "durationMs": 709
+      "durationMs": 1080
     },
     {
-      "time": "2026-11-30T11:48:27.176Z",
+      "time": "2026-11-30T14:34:25.154Z",
       "level": "info",
       "event": "tool.called",
-      "traceId": "e938e98b-6ff8-49d9-b270-09b0eca92d07",
+      "traceId": "5b3acd57-78ef-454c-9c59-0eb01a72c2f1",
       "threadId": "eval-cancel-approved-uk",
       "customerId": "olha",
       "tool": "get_order_status",
@@ -236,10 +236,10 @@
       "durationMs": 0
     },
     {
-      "time": "2026-11-30T11:48:28.849Z",
+      "time": "2026-11-30T14:34:26.736Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "e938e98b-6ff8-49d9-b270-09b0eca92d07",
+      "traceId": "5b3acd57-78ef-454c-9c59-0eb01a72c2f1",
       "threadId": "eval-cancel-approved-uk",
       "customerId": "olha",
       "outcome": "answered",
@@ -254,10 +254,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 3,
-        "inputTokens": 5022,
-        "outputTokens": 498
+        "inputTokens": 5273,
+        "outputTokens": 473
       },
-      "durationMs": 4707
+      "durationMs": 4194
     }
   ]
 }

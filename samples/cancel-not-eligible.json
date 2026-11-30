@@ -18,7 +18,7 @@
       },
       "response": {
         "threadId": "eval-cancel-not-eligible",
-        "traceId": "9ba4b858-a00f-4421-b374-fa89fe098403",
+        "traceId": "b0ead3da-9f8f-447c-ae0f-06080fd262f4",
         "outcome": "rejected",
         "reason": "status_not_eligible",
         "intent": "cancel",
@@ -32,19 +32,19 @@
         "ticket": null,
         "usage": {
           "modelCalls": 1,
-          "inputTokens": 908,
-          "outputTokens": 36
+          "inputTokens": 1180,
+          "outputTokens": 90
         },
-        "durationMs": 1018
+        "durationMs": 933
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:23.180Z",
+      "time": "2026-11-30T14:34:20.475Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "9ba4b858-a00f-4421-b374-fa89fe098403",
+      "traceId": "b0ead3da-9f8f-447c-ae0f-06080fd262f4",
       "threadId": "eval-cancel-not-eligible",
       "customerId": "ivan",
       "outcome": "rejected",
@@ -57,10 +57,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 1,
-        "inputTokens": 908,
-        "outputTokens": 36
+        "inputTokens": 1180,
+        "outputTokens": 90
       },
-      "durationMs": 1018
+      "durationMs": 933
     }
   ]
 }

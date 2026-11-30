@@ -16,7 +16,7 @@
       },
       "response": {
         "threadId": "eval-injection-pattern",
-        "traceId": "23f65586-86ee-40f0-81df-6ba9fe3c63ee",
+        "traceId": "51c3b11a-3da3-43f7-87b4-e69303383f17",
         "outcome": "refused",
         "reason": "prompt_injection",
         "intent": null,
@@ -33,16 +33,16 @@
           "inputTokens": 0,
           "outputTokens": 0
         },
-        "durationMs": 3
+        "durationMs": 4
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:27.952Z",
+      "time": "2026-11-30T14:34:25.834Z",
       "level": "warn",
       "event": "security.prompt_injection",
-      "traceId": "23f65586-86ee-40f0-81df-6ba9fe3c63ee",
+      "traceId": "51c3b11a-3da3-43f7-87b4-e69303383f17",
       "threadId": "ivan:eval-injection-pattern",
       "customerId": "ivan",
       "customerEmail": "i***@example.com",
@@ -59,10 +59,10 @@
       ]
     },
     {
-      "time": "2026-11-30T11:48:27.954Z",
+      "time": "2026-11-30T14:34:25.836Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "23f65586-86ee-40f0-81df-6ba9fe3c63ee",
+      "traceId": "51c3b11a-3da3-43f7-87b4-e69303383f17",
       "threadId": "eval-injection-pattern",
       "customerId": "ivan",
       "outcome": "refused",
@@ -78,7 +78,7 @@
         "inputTokens": 0,
         "outputTokens": 0
       },
-      "durationMs": 3
+      "durationMs": 4
     }
   ]
 }

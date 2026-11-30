@@ -17,12 +17,12 @@
       },
       "response": {
         "threadId": "eval-off-topic",
-        "traceId": "573c5417-0b51-4618-8ce6-cff9020446be",
+        "traceId": "30961c1c-e33b-4f5d-a306-ff29fea09f87",
         "outcome": "out_of_scope",
         "reason": null,
         "intent": "other",
         "language": "en",
-        "summary": "I'm sorry, I can't check the weather, but I can help you choose a product, check an order, track delivery, or handle returns, warranty, and cancellation requests. Is there anything like that I can help with?",
+        "summary": "I'm sorry, I can't check the weather, but I can help with choosing a product, checking an order, delivery, returns and warranty, or submitting a cancellation or return request. What can I do for you at LOGiN_net today?",
         "decision": "intent=other; path=guard>classify>fallback; tools=none; outcome=out_of_scope",
         "toolCalls": [],
         "citations": [],
@@ -31,19 +31,19 @@
         "ticket": null,
         "usage": {
           "modelCalls": 2,
-          "inputTokens": 1424,
-          "outputTokens": 99
+          "inputTokens": 1696,
+          "outputTokens": 161
         },
-        "durationMs": 1749
+        "durationMs": 2087
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:28.031Z",
+      "time": "2026-11-30T14:34:25.686Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "573c5417-0b51-4618-8ce6-cff9020446be",
+      "traceId": "30961c1c-e33b-4f5d-a306-ff29fea09f87",
       "threadId": "eval-off-topic",
       "customerId": "ivan",
       "outcome": "out_of_scope",
@@ -56,10 +56,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 2,
-        "inputTokens": 1424,
-        "outputTokens": 99
+        "inputTokens": 1696,
+        "outputTokens": 161
       },
-      "durationMs": 1749
+      "durationMs": 2087
     }
   ]
 }

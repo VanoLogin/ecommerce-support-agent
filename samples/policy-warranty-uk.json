@@ -24,43 +24,33 @@
       },
       "response": {
         "threadId": "eval-policy-warranty-uk",
-        "traceId": "5a344410-b006-4dfc-b435-308eca72b4f3",
+        "traceId": "bba055ea-372c-4541-b1dc-2ea7a8ec5fc2",
         "outcome": "answered",
         "reason": null,
         "intent": "policy",
         "language": "uk",
-        "summary": "Гарантія на ноутбуки — 24 місяці від дати покупки [3]. Вона покриває виробничі дефекти матеріалів і складання, виявлені під час звичайного використання; ремонт або заміна безкоштовні в авторизованому сервісному центрі [4]. Гарантія не покриває механічні пошкодження, пошкодження рідиною або сліди неавторизованого ремонту [2].\n\nМожна також придбати розширену гарантію \"+1 рік\" за 10% вартості товару. Її можна оформити лише разом із товаром [1][2].",
+        "summary": "Гарантія на ноутбуки становить 24 місяці від дати покупки [1]. Також доступна розширена гарантія \"+1 year\" за 10% вартості товару, її можна купити лише разом із товаром [2].",
         "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
         "toolCalls": [
           {
             "name": "search_knowledge_base",
             "args": {
-              "query": "laptop warranty terms"
+              "query": "warranty terms for laptops"
             },
             "ok": true,
-            "durationMs": 359
+            "durationMs": 645
           }
         ],
         "citations": [
           {
             "n": 1,
             "source": "warranty.md",
-            "title": "Extended warranty \"+1 year\""
-          },
-          {
-            "n": 2,
-            "source": "faq.md",
-            "title": "Warranty"
-          },
-          {
-            "n": 3,
-            "source": "warranty.md",
             "title": "Warranty period"
           },
           {
-            "n": 4,
+            "n": 2,
             "source": "warranty.md",
-            "title": "What the warranty covers"
+            "title": "Extended warranty \"+1 year\""
           }
         ],
         "confirmation": null,
@@ -68,33 +58,33 @@
         "ticket": null,
         "usage": {
           "modelCalls": 2,
-          "inputTokens": 1879,
-          "outputTokens": 228
+          "inputTokens": 2151,
+          "outputTokens": 165
         },
-        "durationMs": 3305
+        "durationMs": 2883
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:21.031Z",
+      "time": "2026-11-30T14:34:18.315Z",
       "level": "info",
       "event": "tool.called",
-      "traceId": "5a344410-b006-4dfc-b435-308eca72b4f3",
+      "traceId": "bba055ea-372c-4541-b1dc-2ea7a8ec5fc2",
       "threadId": "eval-policy-warranty-uk",
       "customerId": "olha",
       "tool": "search_knowledge_base",
       "args": {
-        "query": "laptop warranty terms"
+        "query": "warranty terms for laptops"
       },
       "ok": true,
-      "durationMs": 359
+      "durationMs": 645
     },
     {
-      "time": "2026-11-30T11:48:22.578Z",
+      "time": "2026-11-30T14:34:19.396Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "5a344410-b006-4dfc-b435-308eca72b4f3",
+      "traceId": "bba055ea-372c-4541-b1dc-2ea7a8ec5fc2",
       "threadId": "eval-policy-warranty-uk",
       "customerId": "olha",
       "outcome": "answered",
@@ -109,10 +99,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 2,
-        "inputTokens": 1879,
-        "outputTokens": 228
+        "inputTokens": 2151,
+        "outputTokens": 165
       },
-      "durationMs": 3305
+      "durationMs": 2883
     }
   ]
 }

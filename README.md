@@ -129,8 +129,8 @@ Without an API key the server still starts: it logs `startup.assistant_unavailab
 
 ```bash
 pnpm typecheck
-pnpm test          # 139 offline tests: unit, graph integration, HTTP end-to-end. No key, no network.
-pnpm eval          # 20 live scenarios against the real model. Needs the key.
+pnpm test          # 141 offline tests: unit, graph integration, HTTP end-to-end. No key, no network.
+pnpm eval          # 27 live scenarios against the real model. Needs the key.
 ```
 
 - **Offline tests** run the real graph on fake models and in-memory stores. They cover every branch, the approval workflow over HTTP, failure handling and the guardrails.
@@ -203,7 +203,7 @@ Structured JSON logs go to stdout and `var/logs/agent.jsonl`. Every turn has a `
 - **Sample data.** Orders come from a seed file with dates relative to startup, not from a real order system.
 - **Pattern filter is a heuristic.** It reduces noise; safety rests on the structural limits above.
 - **Fixed replies are translated by a model.** If a translation loses an identifier, the English text is sent.
-- **Model choice.** Three models passed all 20 live scenarios; the cheapest of them, `anthropic/claude-haiku-5.5`, is the default. A full run costs about one US cent.
+- **Model choice.** Three models passed all 27 live scenarios; the cheapest of them, `anthropic/claude-haiku-5.5`, is the default. A full run costs about one US cent.
 - **Decisions reach the chat by polling**, every five seconds.
 
 **Next steps:** real identity provider and rate limits, Postgres for records and checkpoints, the live evaluation in CI, push or e-mail notifications for decisions, policy-based auto-approval for clear-cut cases.

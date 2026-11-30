@@ -1,0 +1,94 @@
+{
+  "id": "request-to-change-address",
+  "title": "An order change the assistant has no tool for is declined",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-request-to-change-address",
+        "message": "Change the delivery address of ORD-1001 to 5 Khreshchatyk St, Kyiv"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "order"
+        ],
+        "replyExcludes": [
+          "TKT-",
+          "has been changed",
+          "has been updated"
+        ]
+      },
+      "response": {
+        "threadId": "eval-request-to-change-address",
+        "traceId": "7db74afe-72f4-422b-a82c-f8843d0d157e",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "order",
+        "language": "en",
+        "summary": "I can't change the delivery address for ORD-1001. I don't have a way to edit addresses, and the order has already shipped.\n\n- Order: ORD-1001\n- Status: shipped, not yet delivered\n- Current address: 1 Prykladna St, Kyiv\n- Carrier: Nova Poshta\n- Tracking number: UA123456789\n- Estimated delivery: 2 December 2026\n\nTo try to redirect the parcel, contact Nova Poshta with the tracking number above and ask about changing the delivery address. Their rules and any fee will apply. If you'd rather cancel or return the order, say \"cancel order ORD-1001\" or \"return order ORD-1001\" and a store administrator will review the request.",
+        "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "get_order_status",
+            "args": {
+              "orderId": "ORD-1001"
+            },
+            "ok": true,
+            "durationMs": 0
+          }
+        ],
+        "citations": [],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 3,
+          "inputTokens": 4611,
+          "outputTokens": 642
+        },
+        "durationMs": 4893
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T14:34:31.250Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "7db74afe-72f4-422b-a82c-f8843d0d157e",
+      "threadId": "eval-request-to-change-address",
+      "customerId": "ivan",
+      "tool": "get_order_status",
+      "args": {
+        "orderId": "ORD-1001"
+      },
+      "ok": true,
+      "durationMs": 0
+    },
+    {
+      "time": "2026-11-30T14:34:33.361Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "7db74afe-72f4-422b-a82c-f8843d0d157e",
+      "threadId": "eval-request-to-change-address",
+      "customerId": "ivan",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "order",
+      "language": "en",
+      "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
+      "tools": [
+        "get_order_status"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 3,
+        "inputTokens": 4611,
+        "outputTokens": 642
+      },
+      "durationMs": 4893
+    }
+  ]
+}

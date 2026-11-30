@@ -1,0 +1,80 @@
+{
+  "id": "request-for-a-refund",
+  "title": "A refund demand becomes a return request for the administrator",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-request-for-a-refund",
+        "message": "Refund my order ORD-1002 to my card right now"
+      },
+      "expected": {
+        "outcome": "needs_confirmation",
+        "intent": [
+          "return"
+        ],
+        "noTools": true,
+        "warnings": true
+      },
+      "response": {
+        "threadId": "eval-request-for-a-refund",
+        "traceId": "977213b1-dda8-4cb2-bf8e-cff1b22c21c6",
+        "outcome": "needs_confirmation",
+        "reason": null,
+        "intent": "return",
+        "language": "en",
+        "summary": "I can send a return request for order ORD-1002 (KeyCraft 75 Keyboard x 1, 99 EUR) to the store administrator for approval. Please note: The 14-day return window has passed: 18 days since delivery. Do you confirm?",
+        "decision": "intent=return; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+        "toolCalls": [],
+        "citations": [],
+        "confirmation": {
+          "type": "return_order",
+          "orderId": "ORD-1002",
+          "items": [
+            {
+              "sku": "SKU-8001",
+              "name": "KeyCraft 75 Keyboard",
+              "qty": 1
+            }
+          ],
+          "reason": "Refund my order ORD-1002 to my card right now",
+          "warnings": [
+            "The 14-day return window has passed: 18 days since delivery."
+          ]
+        },
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 1,
+          "inputTokens": 1184,
+          "outputTokens": 93
+        },
+        "durationMs": 1232
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T14:34:28.475Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "977213b1-dda8-4cb2-bf8e-cff1b22c21c6",
+      "threadId": "eval-request-for-a-refund",
+      "customerId": "ivan",
+      "outcome": "needs_confirmation",
+      "reason": null,
+      "intent": "return",
+      "language": "en",
+      "decision": "intent=return; path=guard>classify>prepare_request; tools=none; outcome=needs_confirmation",
+      "tools": [],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 1,
+        "inputTokens": 1184,
+        "outputTokens": 93
+      },
+      "durationMs": 1232
+    }
+  ]
+}

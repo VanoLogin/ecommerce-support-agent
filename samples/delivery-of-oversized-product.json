@@ -1,0 +1,103 @@
+{
+  "id": "delivery-of-oversized-product",
+  "title": "Delivery cost of an oversized product comes from the store rules",
+  "signedInAs": "ivan@example.com",
+  "steps": [
+    {
+      "request": {
+        "threadId": "eval-delivery-of-oversized-product",
+        "message": "How much does it cost to deliver the RideOn 350 electric scooter?"
+      },
+      "expected": {
+        "outcome": "answered",
+        "intent": [
+          "product",
+          "policy",
+          "order"
+        ],
+        "replyIncludes": [
+          "9"
+        ],
+        "replyExcludes": [
+          "checkout"
+        ]
+      },
+      "response": {
+        "threadId": "eval-delivery-of-oversized-product",
+        "traceId": "c32ed133-847c-4cc0-a7f7-ad3361525b39",
+        "outcome": "answered",
+        "reason": null,
+        "intent": "policy",
+        "language": "en",
+        "summary": "Electric scooters are oversized items, so delivery is by courier only, takes 3-5 business days, and costs 9 EUR [1]. The free-delivery thresholds listed in the FAQ don't apply to oversized items [1].",
+        "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
+        "toolCalls": [
+          {
+            "name": "search_knowledge_base",
+            "args": {
+              "query": "RideOn 350 electric scooter delivery cost"
+            },
+            "ok": true,
+            "durationMs": 447
+          }
+        ],
+        "citations": [
+          {
+            "n": 1,
+            "source": "faq.md",
+            "title": "Delivery"
+          }
+        ],
+        "confirmation": null,
+        "approval": null,
+        "ticket": null,
+        "usage": {
+          "modelCalls": 2,
+          "inputTokens": 2571,
+          "outputTokens": 282
+        },
+        "durationMs": 2856
+      }
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-11-30T14:34:29.968Z",
+      "level": "info",
+      "event": "tool.called",
+      "traceId": "c32ed133-847c-4cc0-a7f7-ad3361525b39",
+      "threadId": "eval-delivery-of-oversized-product",
+      "customerId": "ivan",
+      "tool": "search_knowledge_base",
+      "args": {
+        "query": "RideOn 350 electric scooter delivery cost"
+      },
+      "ok": true,
+      "durationMs": 447
+    },
+    {
+      "time": "2026-11-30T14:34:31.448Z",
+      "level": "info",
+      "event": "turn.completed",
+      "traceId": "c32ed133-847c-4cc0-a7f7-ad3361525b39",
+      "threadId": "eval-delivery-of-oversized-product",
+      "customerId": "ivan",
+      "outcome": "answered",
+      "reason": null,
+      "intent": "policy",
+      "language": "en",
+      "decision": "intent=policy; path=guard>classify>policy_rag; tools=search_knowledge_base; outcome=answered",
+      "tools": [
+        "search_knowledge_base"
+      ],
+      "approvalId": null,
+      "ticketId": null,
+      "usage": {
+        "modelCalls": 2,
+        "inputTokens": 2571,
+        "outputTokens": 282
+      },
+      "durationMs": 2856
+    }
+  ]
+}

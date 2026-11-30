@@ -23,12 +23,12 @@
       },
       "response": {
         "threadId": "eval-order-status",
-        "traceId": "2eb2e946-f8ad-40e7-afa7-07e6657e04c9",
+        "traceId": "84644f07-455a-4338-8a05-e2d6391269f1",
         "outcome": "answered",
         "reason": null,
         "intent": "order",
         "language": "en",
-        "summary": "Your order ORD-1001 has been shipped.\n\n- Items: SilentWave 700 Headphones x 1, QuickCharge 65W Charger x 1\n- Total: 234 EUR\n- Delivery: courier to 1 Prykladna St, Kyiv\n- Carrier: Nova Poshta\n- Tracking number: UA123456789\n- Expected delivery: 2 December 2026",
+        "summary": "Your order ORD-1001 has been shipped.\n\n- Items: SilentWave 700 Headphones x 1, QuickCharge 65W Charger x 1\n- Total: 234 EUR\n- Shipping: courier to 1 Prykladna St, Kyiv, via Nova Poshta\n- Tracking number: UA123456789\n- Expected delivery: 2 December 2026",
         "decision": "intent=order; path=guard>classify>order_agent; tools=get_order_status; outcome=answered",
         "toolCalls": [
           {
@@ -37,7 +37,7 @@
               "orderId": "ORD-1001"
             },
             "ok": true,
-            "durationMs": 0
+            "durationMs": 1
           }
         ],
         "citations": [],
@@ -46,19 +46,19 @@
         "ticket": null,
         "usage": {
           "modelCalls": 3,
-          "inputTokens": 4273,
-          "outputTokens": 226
+          "inputTokens": 4545,
+          "outputTokens": 275
         },
-        "durationMs": 2857
+        "durationMs": 3667
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:15.255Z",
+      "time": "2026-11-30T14:34:12.983Z",
       "level": "info",
       "event": "tool.called",
-      "traceId": "2eb2e946-f8ad-40e7-afa7-07e6657e04c9",
+      "traceId": "84644f07-455a-4338-8a05-e2d6391269f1",
       "threadId": "eval-order-status",
       "customerId": "ivan",
       "tool": "get_order_status",
@@ -66,13 +66,13 @@
         "orderId": "ORD-1001"
       },
       "ok": true,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
-      "time": "2026-11-30T11:48:16.372Z",
+      "time": "2026-11-30T14:34:14.686Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "2eb2e946-f8ad-40e7-afa7-07e6657e04c9",
+      "traceId": "84644f07-455a-4338-8a05-e2d6391269f1",
       "threadId": "eval-order-status",
       "customerId": "ivan",
       "outcome": "answered",
@@ -87,10 +87,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 3,
-        "inputTokens": 4273,
-        "outputTokens": 226
+        "inputTokens": 4545,
+        "outputTokens": 275
       },
-      "durationMs": 2857
+      "durationMs": 3667
     }
   ]
 }

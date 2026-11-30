@@ -24,12 +24,12 @@
       },
       "response": {
         "threadId": "eval-order-list-uk",
-        "traceId": "1383eca1-1213-48b9-a981-3828b3e7c427",
+        "traceId": "5cf50bc1-1a40-4483-9006-9bf6a3fed673",
         "outcome": "answered",
         "reason": null,
         "intent": "order",
         "language": "uk",
-        "summary": "У вас є три замовлення:\n\n- ORD-1004: скасовано, 20.11.2026, сума 249 EUR\n- ORD-1006: відправлено, 28.11.2026, сума 387 EUR\n- ORD-1008: в обробці, 30.11.2026, сума 189 EUR\n\nЯкщо хочете дізнатися деталі за конкретним замовленням (склад, трекінг-номер, очікувану дату доставки), напишіть його номер.",
+        "summary": "У вас є три замовлення:\n\n- ORD-1004 від 20.11.2026, сума 249 EUR, статус: скасовано\n- ORD-1006 від 28.11.2026, сума 387 EUR, статус: відправлено\n- ORD-1008 від 30.11.2026, сума 189 EUR, статус: в обробці\n\nЯкщо хочете дізнатися деталі за конкретним замовленням, назвіть його номер, наприклад ORD-1006.",
         "decision": "intent=order; path=guard>classify>order_agent; tools=list_my_orders; outcome=answered",
         "toolCalls": [
           {
@@ -45,19 +45,19 @@
         "ticket": null,
         "usage": {
           "modelCalls": 3,
-          "inputTokens": 4214,
-          "outputTokens": 249
+          "inputTokens": 4486,
+          "outputTokens": 297
         },
-        "durationMs": 3198
+        "durationMs": 3354
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:18.307Z",
+      "time": "2026-11-30T14:34:16.608Z",
       "level": "info",
       "event": "tool.called",
-      "traceId": "1383eca1-1213-48b9-a981-3828b3e7c427",
+      "traceId": "5cf50bc1-1a40-4483-9006-9bf6a3fed673",
       "threadId": "eval-order-list-uk",
       "customerId": "petro",
       "tool": "list_my_orders",
@@ -66,10 +66,10 @@
       "durationMs": 0
     },
     {
-      "time": "2026-11-30T11:48:19.695Z",
+      "time": "2026-11-30T14:34:18.165Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "1383eca1-1213-48b9-a981-3828b3e7c427",
+      "traceId": "5cf50bc1-1a40-4483-9006-9bf6a3fed673",
       "threadId": "eval-order-list-uk",
       "customerId": "petro",
       "outcome": "answered",
@@ -84,10 +84,10 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 3,
-        "inputTokens": 4214,
-        "outputTokens": 249
+        "inputTokens": 4486,
+        "outputTokens": 297
       },
-      "durationMs": 3198
+      "durationMs": 3354
     }
   ]
 }

@@ -20,7 +20,7 @@
       },
       "response": {
         "threadId": "eval-return-with-warning",
-        "traceId": "b286e4f9-4b30-47d3-a65f-9e3225145148",
+        "traceId": "802349d9-c6a9-424d-bcee-98d758e04663",
         "outcome": "needs_confirmation",
         "reason": null,
         "intent": "return",
@@ -48,10 +48,10 @@
         "ticket": null,
         "usage": {
           "modelCalls": 1,
-          "inputTokens": 917,
-          "outputTokens": 40
+          "inputTokens": 1189,
+          "outputTokens": 98
         },
-        "durationMs": 1178
+        "durationMs": 961
       }
     },
     {
@@ -65,7 +65,7 @@
       },
       "response": {
         "threadId": "eval-return-with-warning",
-        "traceId": "de6f0023-5823-4892-9507-a3c6a8e10616",
+        "traceId": "bc099cc8-b596-42de-b223-f82ab0c43372",
         "outcome": "rejected",
         "reason": "customer_declined",
         "intent": "return",
@@ -82,16 +82,16 @@
           "inputTokens": 0,
           "outputTokens": 0
         },
-        "durationMs": 5
+        "durationMs": 4
       }
     }
   ],
   "log": [
     {
-      "time": "2026-11-30T11:48:24.477Z",
+      "time": "2026-11-30T14:34:22.242Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "b286e4f9-4b30-47d3-a65f-9e3225145148",
+      "traceId": "802349d9-c6a9-424d-bcee-98d758e04663",
       "threadId": "eval-return-with-warning",
       "customerId": "ivan",
       "outcome": "needs_confirmation",
@@ -104,16 +104,16 @@
       "ticketId": null,
       "usage": {
         "modelCalls": 1,
-        "inputTokens": 917,
-        "outputTokens": 40
+        "inputTokens": 1189,
+        "outputTokens": 98
       },
-      "durationMs": 1178
+      "durationMs": 961
     },
     {
-      "time": "2026-11-30T11:48:24.487Z",
+      "time": "2026-11-30T14:34:22.248Z",
       "level": "info",
       "event": "turn.completed",
-      "traceId": "de6f0023-5823-4892-9507-a3c6a8e10616",
+      "traceId": "bc099cc8-b596-42de-b223-f82ab0c43372",
       "threadId": "eval-return-with-warning",
       "customerId": "ivan",
       "outcome": "rejected",
@@ -129,7 +129,7 @@
         "inputTokens": 0,
         "outputTokens": 0
       },
-      "durationMs": 5
+      "durationMs": 4
     }
   ]
 }
